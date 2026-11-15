@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-nav="home"><span class="logo">$</span> terminal <span class="dim">trainer</span></button>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Tracks"></nav>
+    <div class="progress"><div class="bar"><span id="progress-fill"></span></div><span id="progress-text"></span></div>
+    <label class="toggle" title="Add the task's files to a command that names none"><input type="checkbox" id="auto-files"> Auto files</label>
+    <button class="btn primary" id="help-btn" title="Explain the command you are typing (F1)">Help</button>
+  </header>
+
+  <main class="layout">
+    <nav class="sidebar" id="task-list" aria-label="Tasks"></nav>
+
+    <section class="center">
+      <article class="card task" id="task"></article>
+      <section class="terminal" id="terminal">
+        <div class="term-bar">
+          <span>Terminal</span>
+          <button class="term-btn" id="flags-key-btn" type="button" aria-pressed="false" title="Most important flags of this command">Key flags</button>
+          <button class="term-btn" id="flags-all-btn" type="button" aria-pressed="false" title="Every flag of this command">All flags</button>
+          <button class="term-btn" id="clear-btn" type="button">Clear</button>
+          <button class="term-btn" id="expand-btn" type="button" aria-pressed="false">Expand ⤢</button>
+        </div>
+        <div class="term-out" id="term-out"></div>
+        <form class="term-in" id="term-form" autocomplete="off">
+          <span class="prompt">$</span>
+          <input id="term-input" aria-label="Command" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type a command, e.g. grep ERROR logs/server.log">
+        </form>
+        <div class="flags-panel" id="flags-panel" hidden></div>
+      </section>
+      <section class="nvim" id="editor"></section>
+    </section>
+
+    <aside class="card files">
+      <h2>Files</h2>
+      <ul class="tree" id="file-tree"></ul>
+      <div class="viewer" id="viewer"></div>
+    </aside>
+  </main>
+
+  <div class="modal" id="help-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <header><h2 id="help-title">Help</h2><button class="btn small" id="help-close">Close ✕</button></header>
+      <div class="help-body" id="help-body"></div>
+    </div>
+  </div>
+
+  <!-- data (mock project, processes, git history) -->
+  <script src="data/files.js"></script>
+  <script src="data/processes.js"></script>
+  <script src="data/repo.js"></script>
+  <script src="data/aws.js"></script>
+  <!-- shell core + commands (each command also registers its reference data) -->
+  <script src="js/core/regex.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/core/trainer.js"></script>
+  <script src="js/commands/grep.js"></script>
+  <script src="js/commands/text.js"></script>
+  <script src="js/commands/procs.js"></script>
+  <script src="js/commands/awk.js"></script>
+  <script src="js/commands/choose.js"></script>
+  <script src="js/commands/code.js"></script>
+  <script src="js/commands/xargs.js"></script>
+  <script src="js/commands/git.js"></script>
+  <script src="js/commands/aws.js"></script>
+  <script src="js/core/sandbox.js"></script>
+  <!-- Neovim emulator + editor pane (also registers nvim in the shell) -->
+  <script src="js/vim/vim.js"></script>
+  <script src="js/vim/editor.js"></script>
+  <!-- content: one file per module; order = display order -->
+  <script src="content/modules/terminal.js"></script>
+  <script src="content/modules/pipes.js"></script>
+  <script src="content/modules/globs.js"></script>
+  <script src="content/modules/grep.js"></script>
+  <script src="content/modules/awk.js"></script>
+  <script src="content/modules/columns.js"></script>
+  <script src="content/modules/processes.js"></script>
+  <script src="content/modules/git.js"></script>
+  <script src="content/modules/crash.js"></script>
+  <script src="content/modules/combos.js"></script>
+  <script src="content/modules/challenges.js"></script>
+  <script src="content/modules/aws-basics.js"></script>
+  <script src="content/modules/aws-s3.js"></script>
+  <script src="content/modules/aws-ec2.js"></script>
+  <script src="content/modules/aws-query.js"></script>
+  <script src="content/modules/aws-logs.js"></script>
+  <script src="content/modules/vim-basics.js"></script>
+  <script src="content/modules/vim-modes.js"></script>
+  <script src="content/modules/vim-jump.js"></script>
+  <script src="content/modules/vim-operators.js"></script>
+  <script src="content/modules/vim-objects.js"></script>
+  <script src="content/modules/vim-visual.js"></script>
+  <script src="content/modules/vim-cmdline.js"></script>
+  <script src="content/modules/vim-macros.js"></script>
+  <script src="content/modules/lazyvim.js"></script>
+  <!-- UI -->
+  <script src="js/ui/help.js"></script>
+  <script src="js/ui/reference.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>
